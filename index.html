@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harsh Joshi | Aerospace Engineer</title>
+  <meta name="description" content="Harsh Joshi: aerospace engineer working on structural and CFD simulation, aero-engine design and hybrid-electric propulsion.">
+  <meta name="theme-color" content="#040914">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23040914'/%3E%3Ctext x='4' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23e9f1ff'%3EHJ%3C/text%3E%3Ccircle cx='27' cy='20' r='2.2' fill='%23ff8a3c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Spool-up loader -->
+  <div class="loader" role="status" aria-label="Loading">
+    <div class="loader__name"><span>Harsh</span><span>Joshi</span></div>
+    <div class="loader__gauge">
+      <span class="loader__label">N1</span>
+      <span class="loader__pct" id="loaderPct">000</span><span class="loader__unit">%</span>
+    </div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+  </div>
+
+  <canvas id="engine-canvas" aria-hidden="true"></canvas>
+  <div class="labels" id="labels" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Harsh Joshi, home">HJ</a>
+    <nav aria-label="Primary">
+      <a href="#engine">Engine</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__inner">
+        <p class="eyebrow">Aerospace Engineer <i>·</i> Structural &amp; CFD Simulation <i>·</i> Hybrid-Electric Propulsion</p>
+        <h1 class="hero__name"><span class="line">Harsh</span><span class="line line--accent">Joshi</span></h1>
+
+        <ul class="highlights">
+          <li><b>Working Student, Mechanical Design &amp; Simulation</b><span>ABSORA GmbH, Berlin · 2026 –</span></li>
+          <li><b>2 years as Aerodynamics &amp; Product Design Engineer</b><span>Zmotion Autonomous Systems · 2023 – 2025</span></li>
+          <li><b>M.Sc. Hybrid Electric Propulsion Technology</b><span>BTU Cottbus-Senftenberg · in progress</span></li>
+          <li><b>960-case compressor blade CFD study</b><span>B.E. thesis · ML surrogate, R² &gt; 0.94</span></li>
+          <li><b>GE90 &amp; GEnx-1B overhaul training</b><span>Air India Engineering Services · 2022</span></li>
+          <li><b>Kaveri turbofan programme internship</b><span>GTRE, DRDO · 2023</span></li>
+        </ul>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="mailto:harshjoshicr7@gmail.com">harshjoshicr7@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/harshjoshi07/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn--ghost" href="#engine">Explore the engine ↓</a>
+        </div>
+      </div>
+
+      <div class="throttle" aria-label="Engine throttle">
+        <label for="throttle"><span>Throttle</span><output id="n1">N1 30%</output></label>
+        <input id="throttle" type="range" min="0" max="100" value="30">
+        <p class="throttle__hint">Move the pointer over the engine to scatter it</p>
+      </div>
+    </section>
+
+    <!-- ANATOMY (sticky exploded view) -->
+    <section class="anatomy" id="engine">
+      <div class="anatomy__sticky">
+        <div class="anatomy__copy">
+          <p class="kicker">01 / Anatomy of a turbofan</p>
+          <h2>Every station of the engine, and where my work sits in it.</h2>
+          <p class="anatomy__hint">Keep scrolling to take it apart.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organisations strip + stats -->
+    <section class="orgs reveal">
+      <h2 class="orgs__title">Where I've worked and studied</h2>
+      <ul class="orgs__list">
+        <li>ABSORA GmbH</li>
+        <li>Zmotion Autonomous Systems</li>
+        <li>GTRE · DRDO</li>
+        <li>Air India Engineering Services</li>
+        <li>Dheya Engineering Technologies</li>
+        <li>BTU Cottbus-Senftenberg</li>
+        <li>Acharya Institute of Technology · VTU</li>
+      </ul>
+      <dl class="stats">
+        <div><dt>Years in industry</dt><dd data-count="2">0</dd></div>
+        <div><dt>CFD cases in thesis</dt><dd data-count="960">0</dd></div>
+        <div><dt>Validation flights after a root-cause fix</dt><dd data-count="12">0</dd></div>
+        <div><dt>Monte Carlo samples in AxiDisc</dt><dd data-count="200000">0</dd></div>
+      </dl>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <p class="kicker reveal">02 / Experience</p>
+      <h2 class="section__title reveal">From UAV airframes to aero-engine hardware</h2>
+      <ol class="timeline">
+        <li class="job reveal">
+          <div class="job__when">Jul 2026 – present</div>
+          <div class="job__body">
+            <h3>Working Student, Mechanical Design &amp; Simulation</h3>
+            <p class="job__org">ABSORA GmbH · Berlin</p>
+            <ul>
+              <li>Fully parametric tool geometry in ANSYS SpaceClaim through Python scripting, exposed as Workbench parameters.</li>
+              <li>Sensitivity analysis in ANSYS optiSLang, ranking four geometry parameters by influence on the forming result.</li>
+              <li>Explicit Dynamics forming simulation with cohesive zone elements; Johnson-Cook model calibrated by inverse FE against test data.</li>
+              <li>Aeroacoustic CFD of the structured material alongside the structural work.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job reveal">
+          <div class="job__when">Aug 2023 – Aug 2025</div>
+          <div class="job__body">
+            <h3>Aerodynamics &amp; Product Design Engineer</h3>
+            <p class="job__org">Zmotion Autonomous Systems · Bengaluru</p>
+            <ul>
+              <li>Aerodynamic design of a fixed-wing UAV (10–50 kg MTOW) in XFLR5 across three product generations.</li>
+              <li>3D CFD in ANSYS Fluent, CFX and Star-CCM+; static, transient, modal and buckling FEA; composite layups in ANSYS ACP.</li>
+              <li>Traced a recurring structural failure to a boundary-condition error, redesigned the joint, verified over 12 flights.</li>
+              <li>Introduced FDM prototyping and DFM/DFA review gates: mean iteration time cut from 2 weeks to 4 days.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job reveal">
+          <div class="job__when">Feb – Mar 2023</div>
+          <div class="job__body">
+            <h3>Engineering Intern, Gas Turbine Propulsion</h3>
+            <p class="job__org">Gas Turbine Research Establishment (GTRE), DRDO · Bengaluru</p>
+            <ul><li>Design, manufacturing and quality assurance lifecycle of the Kaveri turbofan: architecture, hot-section materials, test facility operations.</li></ul>
+          </div>
+        </li>
+        <li class="job reveal">
+          <div class="job__when">Sep – Oct 2022</div>
+          <div class="job__body">
+            <h3>Engineering Intern, Engine Overhaul</h3>
+            <p class="job__org">Air India Engineering Services Ltd. · Mumbai</p>
+            <ul><li>Components Overhaul Division, GE90 and GEnx-1B: engine dressing, disassembly, NDT and dimensional inspection, repair and reassembly.</li></ul>
+          </div>
+        </li>
+        <li class="job reveal">
+          <div class="job__when">Sep – Oct 2021</div>
+          <div class="job__body">
+            <h3>Engineering Intern, Aero Engine Design</h3>
+            <p class="job__org">Dheya Engineering Technologies · Bengaluru</p>
+            <ul><li>Gas cycle principles and Brayton cycle optimisation for aero-engine performance.</li></ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <p class="kicker reveal">03 / Projects</p>
+      <h2 class="section__title reveal">Selected work</h2>
+      <div class="cards">
+        <article class="card card--hot reveal">
+          <p class="card__tag">Personal project · 2026</p>
+          <h3>AxiDisc</h3>
+          <p>Axisymmetric thermomechanical finite element analysis of rotating aero-engine discs in plain Python: transient flight-cycle heat transfer, burst margin, LCF with rainflow counting, Paris-law crack growth and Monte Carlo life, cross-checked against CalculiX.</p>
+          <ul class="chips"><li>Python</li><li>FEM</li><li>Lifing</li><li>CalculiX</li></ul>
+        </article>
+        <article class="card reveal">
+          <p class="card__tag">B.E. thesis · 2022 – 2023</p>
+          <h3>ML compressor blade CFD</h3>
+          <p>Automated pipeline: 120+ parametric blades in ANSYS BladeGen, TurboGrid meshes, CFX at 8 operating conditions (960 cases), full compressor maps from surge to choke, and a Python surrogate model with R² &gt; 0.94.</p>
+          <ul class="chips"><li>ANSYS CFX</li><li>TurboGrid</li><li>Python</li><li>Turbomachinery</li></ul>
+        </article>
+        <article class="card reveal">
+          <p class="card__tag">M.Sc. study project · ongoing</p>
+          <h3>Fuel cells &amp; TPMS heat exchangers</h3>
+          <p>Electrochemical and thermal models of PEMFC and SOFC, gyroid and Schwarz-P lattices for thermal management, and a MATLAB system model across electrified aircraft mission profiles. Chair of Aircraft Engine Design, BTU.</p>
+          <ul class="chips"><li>MATLAB</li><li>Heat transfer</li><li>Hybrid-electric</li></ul>
+        </article>
+        <article class="card reveal">
+          <p class="card__tag">ABSORA · 2026</p>
+          <h3>Forming simulation &amp; material calibration</h3>
+          <p>Parametric Workbench model driven from Python, optiSLang sensitivity study, and an Explicit Dynamics forming model with cohesive zones and an inverse-calibrated Johnson-Cook law.</p>
+          <ul class="chips"><li>ANSYS Explicit</li><li>optiSLang</li><li>SpaceClaim</li></ul>
+        </article>
+        <article class="card reveal">
+          <p class="card__tag">Zmotion · 2023 – 2025</p>
+          <h3>Fixed-wing UAV aerodynamics &amp; structures</h3>
+          <p>Wing and fuselage geometry, lift-to-drag and stability across the flight envelope; CFD of propulsion inlet and outlet flow; composite fuselage and wing layup optimisation; GD&amp;T drawings to production release.</p>
+          <ul class="chips"><li>XFLR5</li><li>Fluent</li><li>ANSYS ACP</li><li>CATIA V5</li></ul>
+        </article>
+        <article class="card reveal">
+          <p class="card__tag">Academic · 2022 – 2023</p>
+          <h3>Autonomous fixed-wing VTOL</h3>
+          <p>Designed, built and programmed a VTOL UAV on a Pixhawk 2.4.8 with ArduPilot: propulsion control loops, transition logic, autonomous missions, stable flight after hardware-in-the-loop checks.</p>
+          <ul class="chips"><li>Pixhawk</li><li>ArduPilot</li><li>HIL</li></ul>
+        </article>
+        <article class="card reveal">
+          <p class="card__tag">Academic · 2022</p>
+          <h3>Brayton cycle optimisation</h3>
+          <p>Python model of an optimised Brayton cycle for aero-engine performance across altitude, with characteristic performance curves under varying operating parameters.</p>
+          <ul class="chips"><li>Python</li><li>Thermodynamics</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+      <p class="kicker reveal">04 / Education</p>
+      <h2 class="section__title reveal">Degrees</h2>
+      <div class="degrees">
+        <article class="degree reveal">
+          <p class="degree__year">2025 – <span>in progress</span></p>
+          <h3>M.Sc. Hybrid Electric Propulsion Technology</h3>
+          <p class="degree__school">Brandenburg University of Technology Cottbus-Senftenberg</p>
+          <p>Electrified aero engines, engine technology, aero engine design and analysis taught by Rolls-Royce Dahlewitz engineers, control engineering, electrical power engineering, aircraft performance.</p>
+        </article>
+        <article class="degree reveal">
+          <p class="degree__year">2019 – 2023 <span>completed</span></p>
+          <h3>B.E. Aeronautical Engineering</h3>
+          <p class="degree__school">Acharya Institute of Technology · Visvesvaraya Technological University</p>
+          <p>GPA 8.15 / 10. Aerodynamics, propulsion, aircraft structures, FEM, CFD, composites, control systems.</p>
+        </article>
+      </div>
+      <div class="certs reveal">
+        <h3>Certificates</h3>
+        <ul>
+          <li>Rolls-Royce: Aerospace Engineer</li>
+          <li>Rolls-Royce: NDT Engineer</li>
+          <li>Rolls-Royce: Future-Ready Skills</li>
+          <li>Product Design · Bournemouth University</li>
+          <li>Sustainable Design Engineering · University of Sunderland</li>
+          <li>Additive Manufacturing · The Open University</li>
+          <li>FEM: Linear, Nonlinear Analysis &amp; Postprocessing · Coursera</li>
+          <li>PyCATIA Scripting · Udemy</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <p class="kicker reveal">05 / Skills</p>
+      <h2 class="section__title reveal">Toolbox</h2>
+      <div class="skills">
+        <div class="skill reveal"><h3>Aerodynamics &amp; CFD</h3><p>ANSYS Fluent · CFX · Star-CCM+ · ICEM · BladeGen · TurboGrid · XFLR5</p></div>
+        <div class="skill reveal"><h3>Structural FEA</h3><p>ANSYS Mechanical · Explicit Dynamics · ACP composites · optiSLang · static, transient, modal, buckling · fatigue</p></div>
+        <div class="skill reveal"><h3>CAD</h3><p>CATIA V5 · SolidWorks · Siemens NX · SpaceClaim · GD&amp;T · parametric modelling</p></div>
+        <div class="skill reveal"><h3>Programming</h3><p>Python (automation, data pipelines, surrogate models, PyCATIA) · MATLAB</p></div>
+        <div class="skill reveal"><h3>Design methods</h3><p>DFM · DFA · DFMEA · tolerance stack-up · root cause analysis · FDM prototyping</p></div>
+        <div class="skill reveal"><h3>Languages</h3><p>English C1 (IELTS 8.0) · German A2, improving · Hindi native</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <p class="kicker reveal">06 / Contact</p>
+      <h2 class="contact__title reveal">Let's build the next<br><span>engine together.</span></h2>
+      <div class="hero__cta reveal">
+        <a class="btn btn--primary" href="mailto:harshjoshicr7@gmail.com">harshjoshicr7@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/harshjoshi07/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <p class="contact__loc reveal">Based in Brandenburg, Germany</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Harsh Joshi</span>
+    <span>Engine drawn from <span id="pcount">—</span> particles</span>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
