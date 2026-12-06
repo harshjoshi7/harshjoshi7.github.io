@@ -78,17 +78,31 @@ function updateLabels() {
   document.body.classList.toggle('labels-on', show);
   if (!show) return;
   const LEN = mobile ? 26 : 46;
+  const W = window.innerWidth;
+  const sideCount = { u: 0, d: 0 };
   for (const s of engine.projectStations()) {
     const el = labelEls[s.id];
     // Dominant direction decides which way the card hangs off the anchor.
     const horiz = Math.abs(s.dx) > Math.abs(s.dy);
     el.dataset.dir = horiz ? (s.dx > 0 ? 'r' : 'l') : (s.dy > 0 ? 'd' : 'u');
     el.style.transform = `translate(${s.x}px, ${s.y}px)`;
-    el.style.setProperty('--len', `${LEN}px`);
-    // Keep side-hanging cards inside the viewport.
-    const room = el.dataset.dir === 'r' ? window.innerWidth - s.x - LEN - 8
-      : el.dataset.dir === 'l' ? s.x - LEN - 8 : 9999;
-    el.style.setProperty('--cw', `${Math.max(96, Math.min(mobile ? 140 : 210, room))}px`);
+    const dir = el.dataset.dir;
+    // On phones, stagger line lengths so neighbouring cards on the same side don't overlap.
+    let len = LEN;
+    if (mobile && (dir === 'u' || dir === 'd') && el.dataset.id !== 'nacelle') {
+      len = sideCount[dir]++ % 2 ? 124 : 24;
+    }
+    el.style.setProperty('--len', `${len}px`);
+    // Keep cards inside the viewport.
+    const room = dir === 'r' ? W - s.x - len - 8 : dir === 'l' ? s.x - len - 8 : 9999;
+    const cw = Math.max(96, Math.min(mobile ? 128 : 210, room));
+    el.style.setProperty('--cw', `${cw}px`);
+    let sx = 0;
+    if (dir === 'u' || dir === 'd') {
+      const left = s.x - cw / 2;
+      sx = Math.min(Math.max(left, 8), W - 8 - cw) - left;
+    }
+    el.style.setProperty('--sx', `${sx}px`);
   }
 }
 

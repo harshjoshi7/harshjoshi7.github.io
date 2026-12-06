@@ -53,9 +53,9 @@ h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.02em; }
 .label__card span { color: var(--ink-2); }
 .label__card em { font-style: normal; font-family: var(--mono); font-size: 10.5px; color: var(--hot); margin-top: 3px; }
 .label[data-dir='u'] .label__line { left: 0; bottom: 0; width: 1px; height: var(--len); }
-.label[data-dir='u'] .label__card { bottom: var(--len); left: 0; transform: translateX(-50%); }
+.label[data-dir='u'] .label__card { bottom: var(--len); left: 0; transform: translateX(calc(-50% + var(--sx, 0px))); }
 .label[data-dir='d'] .label__line { left: 0; top: 0; width: 1px; height: var(--len); }
-.label[data-dir='d'] .label__card { top: var(--len); left: 0; transform: translateX(-50%); }
+.label[data-dir='d'] .label__card { top: var(--len); left: 0; transform: translateX(calc(-50% + var(--sx, 0px))); }
 .label[data-dir='r'] .label__line { left: 0; top: 0; height: 1px; width: var(--len); }
 .label[data-dir='r'] .label__card { left: var(--len); top: 0; transform: translateY(-50%); }
 .label[data-dir='l'] .label__line { right: 0; top: 0; height: 1px; width: var(--len); }

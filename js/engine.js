@@ -446,7 +446,7 @@ export function createEngine(canvas, { mobile, reducedMotion }) {
   const L = mobile
     ? [
         { x: 0.0, y: 0.95, z: -0.6, rx: 0.22, ry: -0.75, rz: 0.0, s: 0.62 },
-        { x: 0.0, y: -0.15, z: 0.0, rx: 0.08, ry: -0.35, rz: -Math.PI / 2, s: 0.4 },
+        { x: 0.0, y: -0.1, z: 0.0, rx: 0.12, ry: -0.18, rz: 0.0, s: 0.4 }, // landscape; s is replaced by an aspect fit
       ]
     : [
         { x: 1.55, y: -0.15, z: 0, rx: 0.2, ry: -0.6, rz: 0.0, s: 1.0 },
@@ -508,13 +508,15 @@ export function createEngine(canvas, { mobile, reducedMotion }) {
     const sway = reducedMotion ? 0 : Math.sin(state.time * 0.25) * 0.06;
     // Shrink to fit narrower-than-widescreen windows (the exploded engine is ~8 units long).
     const fit = mobile ? 1 : Math.min(1, Math.max(0.5, camera.aspect / lerp(1.55, 1.9, t)));
+    // Phones: size the exploded engine (~7.8 units long) to the screen width.
+    const bS = mobile ? Math.min(0.5, camera.aspect * 0.56) : b.s;
     group.position.set(lerp(a.x, b.x, t) * fit, lerp(a.y, b.y, t), lerp(a.z, b.z, t));
     group.rotation.set(
       lerp(a.rx, b.rx, t) - state.parallax.y * 0.08,
       lerp(a.ry, b.ry, t) + sway + state.parallax.x * 0.12,
       lerp(a.rz, b.rz, t)
     );
-    group.scale.setScalar(lerp(a.s, b.s, t) * fit);
+    group.scale.setScalar(lerp(a.s, bS, t) * fit);
     group.updateMatrixWorld();
 
     if (state.opacity > 0.005) renderer.render(scene, camera);
