@@ -239,10 +239,10 @@ const SCATTER = /* glsl */ `
     vec2 ndc = clip.xy / clip.w;
     vec2 d = ndc - uMouse; d.x *= uAspect;
     float dist = length(d);
-    float f = smoothstep(0.16, 0.0, dist) * uMouseStrength;
+    float f = smoothstep(0.07, 0.0, dist) * uMouseStrength;
     vec2 dir = d / max(dist, 1e-4);
-    mv.xy += dir * f * (0.35 + rnd.x * 0.9);
-    mv.z += f * (rnd.y - 0.5) * 1.2;
+    mv.xy += dir * f * (0.05 + rnd.x * 0.12);
+    mv.z += f * (rnd.y - 0.5) * 0.3;
     return mv;
   }
 `;
