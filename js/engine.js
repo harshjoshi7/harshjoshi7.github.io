@@ -453,6 +453,26 @@ export function createEngine(canvas, { mobile, reducedMotion }) {
         { x: 0.0, y: -0.5, z: 0, rx: 0.12, ry: -0.18, rz: 0.0, s: 0.68 },
       ];
 
+  // Hero pose on desktop: the engine starts just right of the hero text and shrinks only if the
+  // space left is too narrow. Extents are for scale 1: 2.4 units from its centre to the intake
+  // edge, 1.7 to the last turbine stage (the exhaust may run off the screen).
+  const hero = { x: L[0].x, s: L[0].s };
+  function placeHero() {
+    if (mobile) return;
+    const range = document.createRange();
+    const right = Math.max(...[...document.querySelectorAll('.hero__name .line, .highlights b, .highlights span')].map((el) => {
+      range.selectNodeContents(el);
+      return range.getBoundingClientRect().right;
+    }));
+    const halfW = Math.tan((camera.fov * Math.PI) / 360) * camera.position.length() * camera.aspect;
+    const left = (((right + 32) / window.innerWidth) * 2 - 1) * halfW;
+    hero.s = Math.min(1, Math.max(0.45, (halfW - left) / 4.1));
+    hero.x = Math.max(L[0].x, left + 2.4 * hero.s);
+  }
+  placeHero();
+  window.addEventListener('resize', placeHero);
+  document.fonts.ready.then(placeHero);
+
   const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
 
   function projectStations() {
@@ -507,16 +527,16 @@ export function createEngine(canvas, { mobile, reducedMotion }) {
     const t = state.layout, a = L[0], b = L[1];
     const sway = reducedMotion ? 0 : Math.sin(state.time * 0.25) * 0.06;
     // Shrink to fit narrower-than-widescreen windows (the exploded engine is ~8 units long).
-    const fit = mobile ? 1 : Math.min(1, Math.max(0.5, camera.aspect / lerp(1.55, 1.9, t)));
+    const fit = mobile ? 1 : Math.min(1, Math.max(0.5, camera.aspect / 1.9));
     // Phones: size the exploded engine (~7.8 units long) to the screen width.
-    const bS = mobile ? Math.min(0.5, camera.aspect * 0.56) : b.s;
-    group.position.set(lerp(a.x, b.x, t) * fit, lerp(a.y, b.y, t), lerp(a.z, b.z, t));
+    const bS = mobile ? Math.min(0.5, camera.aspect * 0.56) : b.s * fit;
+    group.position.set(lerp(hero.x, b.x, t), lerp(a.y, b.y, t), lerp(a.z, b.z, t));
     group.rotation.set(
       lerp(a.rx, b.rx, t) - state.parallax.y * 0.08,
       lerp(a.ry, b.ry, t) + sway + state.parallax.x * 0.12,
       lerp(a.rz, b.rz, t)
     );
-    group.scale.setScalar(lerp(a.s, bS, t) * fit);
+    group.scale.setScalar(lerp(hero.s, bS, t));
     group.updateMatrixWorld();
 
     if (state.opacity > 0.005) renderer.render(scene, camera);
