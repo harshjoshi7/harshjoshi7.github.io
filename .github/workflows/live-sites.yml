@@ -1,0 +1,25 @@
+name: Live sites
+
+# Compares every published file with git once a day. GitHub emails the owner when a run fails.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/live-sites.yml", ".github/scripts/verify_live.py"]
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # A site that is being rebuilt differs for a few minutes, so try again before failing.
+      - name: Compare live files with git
+        run: python .github/scripts/verify_live.py || (sleep 300 && python .github/scripts/verify_live.py)
