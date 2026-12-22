@@ -106,7 +106,8 @@ function recolor() {
   document.getElementById("hi").textContent = `${hi.toFixed(1)} ${F.unit}`;
   document.getElementById("bar").style.background = "linear-gradient(90deg," +
     [0, .17, .33, .5, .67, .83, 1].map(t => `rgb(${cmap(t).map(x => Math.round(255 * x)).join(",")})`).join(",") + ")";
-  document.getElementById("peak").textContent = `Peak: ${hi.toFixed(1)} ${F.unit}`;
+  // only the surface corner nodes are drawn, so this is not the solver peak
+  document.getElementById("peak").textContent = `Max on the drawn surface (corner nodes): ${hi.toFixed(1)} ${F.unit}. Solver peak of the max principal stress: 991 MPa.`;
 }
 const sel = document.getElementById("field");
 for (const k of Object.keys(D.fields)) { const o = document.createElement("option"); o.value = o.textContent = k; sel.appendChild(o); }
