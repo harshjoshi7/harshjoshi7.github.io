@@ -16,7 +16,8 @@ USER = "harshjoshi7"
 SITES = [  # repository, branch GitHub Pages publishes
     (f"{USER}.github.io", "main"), ("de-laval-nozzle-simulator", "main"), ("wingwright", "main"),
     ("nasa-wildfire-tracker", "main"), ("rocket-engine-sizing", "gh-pages"),
-    ("aircraft-6dof-sim", "gh-pages"), ("wing-trade-study", "gh-pages")]
+    ("aircraft-6dof-sim", "gh-pages"), ("wing-trade-study", "gh-pages"),
+    ("supersonic-inlet-lab", "gh-pages"), ("hydrogen-airliner-optimizer", "gh-pages"), ("f16-high-alpha", "gh-pages")]
 KINDS = (".html", ".js", ".css", ".json", ".png", ".jpg", ".svg")
 
 
