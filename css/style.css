@@ -181,6 +181,7 @@ main { position: relative; z-index: 1; }
 .card__media:hover img { transform: scale(1.03); }
 .card .card__links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-family: var(--mono); font-size: 12.5px; }
 .card__links a { color: var(--blue); text-decoration: none; }
+.card__links span { color: var(--ink-3); }
 .card__links a:hover { color: var(--blue-2); }
 .card__links a:focus-visible, .card__media:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
 .card p { margin: 0; color: var(--ink-2); font-size: 14.5px; }

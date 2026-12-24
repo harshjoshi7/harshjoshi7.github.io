@@ -175,12 +175,12 @@
       <h2 class="section__title reveal">Selected work</h2>
       <div class="cards">
         <article class="card card--hot reveal">
-          <a class="card__media" href="https://axidisc.streamlit.app/"><img src="img/axidisc.jpg" alt="AxiDisc Streamlit app: operating-point and geometry sliders, burst margin and life results, and a von Mises stress contour of the disc section" width="580" height="480" loading="lazy"></a>
+          <a class="card__media" href="https://github.com/harshjoshi7/axidisc"><img src="img/axidisc.jpg" alt="AxiDisc Streamlit app: operating-point and geometry sliders, burst margin and life results, and a von Mises stress contour of the disc section" width="580" height="480" loading="lazy"></a>
           <p class="card__tag">Personal project · 2026</p>
           <h3>AxiDisc</h3>
-          <p>Axisymmetric thermomechanical finite element analysis of rotating aero-engine discs in plain Python: transient flight-cycle heat transfer, burst margin, LCF with rainflow counting, Paris-law crack growth and Monte Carlo life, cross-checked against CalculiX. In the live app you can change speed, temperatures, geometry and material and watch stresses, burst margin and life update.</p>
+          <p>Axisymmetric thermomechanical finite element analysis of rotating aero-engine discs in plain Python: transient flight-cycle heat transfer, burst margin, LCF with rainflow counting, Paris-law crack growth and Monte Carlo life, cross-checked against CalculiX. In the app you can change speed, temperatures, geometry and material and watch stresses, burst margin and life update.</p>
           <ul class="chips"><li>Python</li><li>FEM</li><li>Lifing</li><li>CalculiX</li></ul>
-          <p class="card__links"><a href="https://axidisc.streamlit.app/">Open the app →</a><a href="https://github.com/harshjoshi7/axidisc/blob/main/report/AxiDisc_Technical_Report.pdf">Technical report (PDF) →</a><a href="https://github.com/harshjoshi7/axidisc">Code on GitHub →</a></p>
+          <p class="card__links"><a href="https://github.com/harshjoshi7/axidisc/blob/main/report/AxiDisc_Technical_Report.pdf">Technical report (PDF) →</a><a href="https://github.com/harshjoshi7/axidisc">Results and code on GitHub →</a><a href="https://axidisc.streamlit.app/">Open the app →</a><span>The app may take about a minute to start.</span></p>
         </article>
         <article class="card card--hot reveal">
           <a class="card__media" href="disc3d/"><img src="img/disc3d.jpg" alt="3D stress plot of a disc sector with axial web holes" width="580" height="480" loading="lazy"></a>
@@ -261,6 +261,30 @@
           <p>Preliminary design of a 550 lbf ethanol/LOX engine you can cut open in 3D. The fuel cools the copper wall through 72 channels and then as a film on the hot side. Turn the heat up or let the film fail and see whether the wall survives. The nozzle and plume come from my own flow solver. All 14 checks against published data and theory pass; nothing has been built or fired.</p>
           <ul class="chips"><li>Propulsion</li><li>Heat transfer</li><li>Python</li><li>three.js</li></ul>
           <p class="card__links"><a href="https://harshjoshi7.github.io/regen-rocket-engine/">Open the engine →</a><a href="https://github.com/harshjoshi7/regen-rocket-engine">Code on GitHub →</a></p>
+        </article>
+        <article class="card card--hot reveal">
+          <a class="card__media" href="https://github.com/harshjoshi7/nasa-jet-engine-rul"><img src="img/rul.jpg" alt="Predicted against true remaining life for 100 test engines: the predictions follow the true line, with more scatter for engines far from failure" width="580" height="480" loading="lazy"></a>
+          <p class="card__tag">Personal project · 2026</p>
+          <h3>Jet engine remaining life</h3>
+          <p>Predicts how many flight cycles a turbofan has left from its last 30 cycles of sensor data, on NASA&rsquo;s C-MAPSS engines. The neural network is off by 15.0 cycles (RMSE, mean of 10 runs) on 100 test engines. I also tested a simpler random forest, which does slightly better at 13.8.</p>
+          <ul class="chips"><li>Predictive maintenance</li><li>PyTorch</li><li>LSTM</li><li>Python</li></ul>
+          <p class="card__links"><a href="https://github.com/harshjoshi7/nasa-jet-engine-rul">Results and code on GitHub →</a></p>
+        </article>
+        <article class="card card--hot reveal">
+          <a class="card__media" href="https://harshjoshi7.github.io/nasa-wildfire-tracker/outputs/fires_map.html"><img src="img/wildfire.jpg" alt="Map of satellite fire hotspots in California, grouped by colour into 54 fires, with isolated detections in grey" width="580" height="480" loading="lazy"></a>
+          <p class="card__tag">Personal project · 2026</p>
+          <h3>Wildfire tracker from space</h3>
+          <p>Groups NASA satellite hotspots into individual fires and follows each one day by day: size, heat output and direction of spread. For California, 14 to 18 November 2026, it sorts 487 hotspots into 54 fires. The map is a saved result, not a live feed.</p>
+          <ul class="chips"><li>NASA FIRMS</li><li>DBSCAN</li><li>Earth observation</li><li>Python</li></ul>
+          <p class="card__links"><a href="https://harshjoshi7.github.io/nasa-wildfire-tracker/outputs/fires_map.html">Open the map →</a><a href="https://github.com/harshjoshi7/nasa-wildfire-tracker">Code on GitHub →</a></p>
+        </article>
+        <article class="card card--hot reveal">
+          <a class="card__media" href="https://github.com/harshjoshi7/nasa-asteroid-classifier"><img src="img/asteroid.jpg" alt="6,000 asteroids plotted by orbit distance to Earth&rsquo;s orbit and brightness; the potentially hazardous ones fill the corner defined by NASA&rsquo;s two limits" width="580" height="480" loading="lazy"></a>
+          <p class="card__tag">Personal project · 2026</p>
+          <h3>Hazardous asteroid classifier</h3>
+          <p>Learns from 6,000 asteroids which ones NASA flags as potentially hazardous. Given orbit distance and brightness, a two-level decision tree finds NASA&rsquo;s published rule by itself and catches 98.7 % of the hazardous test asteroids with no false alarms. Without those two inputs, a random forest catches only 45 %.</p>
+          <ul class="chips"><li>NASA NeoWs</li><li>Classification</li><li>scikit-learn</li><li>Python</li></ul>
+          <p class="card__links"><a href="https://github.com/harshjoshi7/nasa-asteroid-classifier">Results and code on GitHub →</a></p>
         </article>
         <article class="card reveal">
           <p class="card__tag">B.E. thesis · 2022 – 2023</p>
