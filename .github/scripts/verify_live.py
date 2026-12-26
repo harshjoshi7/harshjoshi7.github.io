@@ -18,7 +18,7 @@ SITES = [  # repository, branch GitHub Pages publishes
     ("nasa-wildfire-tracker", "main"), ("rocket-engine-sizing", "gh-pages"),
     ("aircraft-6dof-sim", "gh-pages"), ("wing-trade-study", "gh-pages"),
     ("supersonic-inlet-lab", "gh-pages"), ("hydrogen-airliner-optimizer", "gh-pages"), ("f16-high-alpha", "gh-pages"),
-    ("regen-rocket-engine", "gh-pages")]
+    ("regen-rocket-engine", "gh-pages"), ("booster-landing", "gh-pages")]
 KINDS = (".html", ".js", ".css", ".json", ".png", ".jpg", ".svg", ".bin")
 
 
